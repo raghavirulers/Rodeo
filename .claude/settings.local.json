@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-ChildItem -Path \"c:\\\\Ruler Creatives\\\\Rodeo\" -Recurse -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName } | Sort-Object)"
+    ]
+  }
+}

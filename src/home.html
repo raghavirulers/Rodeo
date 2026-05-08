@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Rodeo</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="homepage.css"/>
+</head>
+<body>
+
+  <!-- OUTER WRAPPER — max-width container on gray background -->
+  <div class="outer">
+
+    <!-- CARD — Subtract.png shaped background -->
+    <div class="card">
+
+      <!-- NAV LINKS — inside card, top-right in gray portion -->
+      <nav class="topnav">
+        <div class="nav-links">
+          <a href="#">About</a>
+          <a href="#">Pricing</a>
+          <a href="#" class="active">Customer</a>
+          <a href="#">Offer</a>
+          <a href="#">Contact</a>
+        </div>
+      </nav>
+
+      <!-- Logo — top-left inside card -->
+      <div class="card-logo">
+        <img src="assets/RODEO Approved Logo png Transparent  - DIGITAL 1.svg" alt="Rodeo"/>
+      </div>
+
+      <!-- TWO-COLUMN LAYOUT -->
+      <div class="layout">
+
+        <!-- LEFT -->
+        <div class="left">
+          <h5 class="headline">Launch your own digital store and start serving customers online</h5>
+          <p class="subtext">Your nearby customers are already ordering online — but not always from you.</p>
+
+          <!-- Hero: GROCERY watermark behind devices -->
+          <div class="hero-wrap">
+
+            <!-- GROCERY — z-index 1, behind devices -->
+            <div class="big-label" id="bigLabel">GROCERY</div>
+
+            <img class="hero-group" src="assets/Group 6.png" alt="Devices and Produce"/>
+
+          </div>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="right">
+
+          <!-- Step carousel -->
+          <div class="steps-card" id="stepsCard">
+            <img class="sc-img" id="scImg" src="assets/step1.png" alt="Step 1"/>
+            <div class="sc-dots" id="scDots">
+              <button class="dot active" data-i="0"></button>
+              <button class="dot" data-i="1"></button>
+              <button class="dot" data-i="2"></button>
+              <button class="dot" data-i="3"></button>
+              <button class="dot" data-i="4"></button>
+            </div>
+          </div>
+
+          <!-- Dark L-block: stats + orders + clients -->
+          <div class="dark-block">
+
+            <!-- Top full-width dark bar: 3 stats -->
+            <div class="stats-row">
+              <div class="sbox">
+                <div class="snum">1,000+</div>
+                <div class="slbl">Stores</div>
+              </div>
+              <div class="sbox">
+                <div class="snum">50+</div>
+                <div class="slbl">Cities</div>
+              </div>
+              <div class="sbox">
+                <div class="snum">Crores</div>
+                <div class="slbl">in Revenue</div>
+              </div>
+            </div>
+
+            <!-- Bottom: dark left (orders) + light right (clients) -->
+            <div class="bottom-row">
+              <div class="orders">
+                <div class="olbl">Lakhs</div>
+                <div class="onum">of Orders</div>
+                <div class="cart" id="cartIcon">
+                  <img src="assets/icon rodeo 1.png" alt="cart"/>
+                       <!-- style="width:18px;height:18px;object-fit:contain;filter:brightness(10);"
+                       onerror="this.parentElement.innerHTML='🛒'"/> -->
+                </div>
+              </div>
+              <div class="clients">
+                <div class="clbl">Our Flagship<br>Clients &amp; Feedback</div>
+                <div class="avs">
+                  <div class="av" style="background:#e87c2a;">R</div>
+                  <div class="av" style="background:#414242;"> </div>
+                  <div class="av" style="background:#414242;"> </div>
+                  <div class="av" style="background:#414242;"> </div>
+                </div>
+                <div class="cnum" id="cnum">250k+</div>
+                <button class="abtn">→</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM TABS — inside card, bottom gray portion -->
+      <div class="bottom-tabs" id="tabs">
+        <button class="tab-btn active" data-cat="grocery">Grocery</button>
+        <button class="tab-btn" data-cat="pharmacy">Pharmacy</button>
+        <button class="tab-btn" data-cat="meat">Meat &amp; Fresh</button>
+        <button class="tab-btn" data-cat="sweets">Sweets &amp; Bakery</button>
+        <button class="tab-btn" data-cat="b2b">B2B Retail</button>
+      </div>
+
+    </div>
+
+  </div>
+
+<script>
+const stepImgs=['assets/step1.png','assets/step2.png','assets/step3.png','assets/step4.png','assets/step5.png'];
+let cur=0, timer;
+function setStep(i){
+  const card=document.getElementById('stepsCard');
+  const img=document.getElementById('scImg');
+  card.classList.add('fading');
+  setTimeout(()=>{img.src=stepImgs[i];img.alt='Step '+(i+1);card.classList.remove('fading');},280);
+  document.querySelectorAll('.dot').forEach((d,x)=>d.classList.toggle('active',x===i));
+  cur=i;
+}
+function tick(){setStep((cur+1)%5);}
+timer=setInterval(tick,2700);
+document.getElementById('scDots').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-i]');
+  if(!b)return;
+  clearInterval(timer); setStep(+b.dataset.i);
+  timer=setInterval(tick,2700);
+});
+const cats={
+  grocery: {label:'GROCERY',    color:'#7dc24a', count:'250k+'},
+  pharmacy:{label:'PHARMACY',   color:'#4fa8e0', count:'80k+'},
+  meat:    {label:'MEAT & FRESH',color:'#e05050',count:'60k+'},
+  sweets:  {label:'SWEETS',     color:'#e0a020', count:'120k+'},
+  b2b:     {label:'B2B RETAIL', color:'#6c5ce7', count:'5k+'},
+};
+function switchCat(k){
+  const c=cats[k];
+  document.getElementById('bigLabel').textContent=c.label;
+  document.getElementById('bigLabel').style.color=c.color;
+  document.getElementById('cnum').textContent=c.count;
+}
+switchCat('grocery');
+document.getElementById('tabs').addEventListener('click',e=>{
+  const b=e.target.closest('.tab-btn');
+  if(!b)return;
+  document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  switchCat(b.dataset.cat);
+});
+</script>
+</body>
+</html>
